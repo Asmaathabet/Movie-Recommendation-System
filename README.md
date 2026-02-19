@@ -20,10 +20,10 @@ How can we recommend movies to users based solely on movie metadata such as genr
 
 This project implements a **content-based filtering approach** that:
 
-* Extracts textual features from movie descriptions
-* Converts text into numerical vectors
-* Computes similarity scores between movies
-* Returns the most similar movies for a given title
+- Extracts textual features from movie descriptions
+- Converts text into numerical vectors
+- Computes similarity scores between movies
+- Returns the most similar movies for a given title
 
 ---
 
@@ -31,10 +31,10 @@ This project implements a **content-based filtering approach** that:
 
 The dataset (`dataset.csv`) contains the following relevant columns:
 
-* `id` – Movie ID
-* `title` – Movie title
-* `genre` – Movie genre
-* `overview` – Plot summary
+- `id` – Movie ID
+- `title` – Movie title
+- `genre` – Movie genre
+- `overview` – Plot summary
 
 To create meaningful features:
 
@@ -49,10 +49,9 @@ The `tags` column combines genre and overview into a single textual feature for 
 ## 🔧 Data Preprocessing
 
 1. Selected relevant columns:
-
-   * `id`
-   * `title`
-   * `tags`
+   - `id`
+   - `title`
+   - `tags`
 
 2. Removed unnecessary columns (`genre`, `overview`) after feature construction.
 
@@ -70,9 +69,9 @@ CountVectorizer(max_features=10000, stop_words='english')
 
 ### Why CountVectorizer?
 
-* Converts text into numerical feature vectors
-* Limits vocabulary to top 10,000 frequent words
-* Removes English stopwords to reduce noise
+- Converts text into numerical feature vectors
+- Limits vocabulary to top 10,000 frequent words
+- Removes English stopwords to reduce noise
 
 This transforms each movie into a high-dimensional vector representation.
 
@@ -88,14 +87,14 @@ cosine_similarity(vec)
 
 ### Why Cosine Similarity?
 
-* Measures similarity between vector directions
-* Works well for high-dimensional sparse data
-* Commonly used in NLP and recommendation systems
+- Measures similarity between vector directions
+- Works well for high-dimensional sparse data
+- Commonly used in NLP and recommendation systems
 
 The result is a similarity matrix where:
 
-* Each row represents a movie
-* Each value represents similarity score with another movie
+- Each row represents a movie
+- Each value represents similarity score with another movie
 
 ---
 
@@ -132,7 +131,7 @@ recommend('Twilight')
 
 Output:
 
-* Top 5 most similar movies based on genre + overview similarity
+- Top 5 most similar movies based on genre + overview similarity
 
 ---
 
@@ -154,39 +153,39 @@ Top-N Recommendation
 
 ## 💡 Key Insights
 
-* Content-based systems do not require user interaction history
-* Text preprocessing quality significantly affects recommendation accuracy
-* Cosine similarity performs well in high-dimensional NLP spaces
-* Feature engineering is critical in recommendation systems
+- Content-based systems do not require user interaction history
+- Text preprocessing quality significantly affects recommendation accuracy
+- Cosine similarity performs well in high-dimensional NLP spaces
+- Feature engineering is critical in recommendation systems
 
 ---
 
 ## ⚠️ Limitations
 
-* No personalization (same input always produces same output)
-* No collaborative filtering (ignores user behavior)
-* Bag-of-Words ignores semantic meaning (no word embeddings)
-* Scalability challenges for very large datasets
+- No personalization (same input always produces same output)
+- No collaborative filtering (ignores user behavior)
+- Bag-of-Words ignores semantic meaning (no word embeddings)
+- Scalability challenges for very large datasets
 
 ---
 
 ## 🚀 Possible Improvements
 
-* Implement TF-IDF instead of CountVectorizer
-* Use word embeddings (Word2Vec, GloVe, BERT)
-* Add collaborative filtering for hybrid system
-* Deploy as a web app using Streamlit or Flask
-* Optimize similarity computation for large-scale data
+- Implement TF-IDF instead of CountVectorizer
+- Use word embeddings (Word2Vec, GloVe, BERT)
+- Add collaborative filtering for hybrid system
+- Deploy as a web app using Streamlit or Flask
+- Optimize similarity computation for large-scale data
 
 ---
 
 ## 🛠 Tech Stack
 
-* Python
-* Pandas
-* NumPy
-* Scikit-learn
-* Jupyter Notebook
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Jupyter Notebook
 
 ---
 
@@ -206,8 +205,8 @@ pip install pandas numpy scikit-learn
 
 ## 📌 What This Project Demonstrates
 
-* NLP feature engineering
-* Vector space modeling
-* Similarity-based recommendation systems
-* Practical Scikit-learn implementation
-* Clean ML pipeline construction
+- NLP feature engineering
+- Vector space modeling
+- Similarity-based recommendation systems
+- Practical Scikit-learn implementation
+- Clean ML pipeline construction
